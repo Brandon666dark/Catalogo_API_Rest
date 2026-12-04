@@ -1,0 +1,8 @@
+.tarjeta {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: .5rem;
+}
+img { width: 100%; display: block; }
