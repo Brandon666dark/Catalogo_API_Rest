@@ -1,0 +1,28 @@
+<h1>Catálogo de personajes</h1>
+
+<input
+  type="search"
+  placeholder="Buscar por nombre y presiona Enter..."
+  (keyup.enter)="buscar(buscador.value)"
+  #buscador
+/>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <section class="grid">
+    @for (p of personajes(); track p.id) {
+      <app-tarjeta [personaje]="p" />
+    } @empty {
+      <p>No hay resultados.</p>
+    }
+  </section>
+
+  <nav class="paginacion">
+    <button (click)="anterior()" [disabled]="!info()?.prev">Anterior</button>
+    <span>Página {{ pagina() }} de {{ info()?.pages }}</span>
+    <button (click)="siguiente()" [disabled]="!info()?.next">Siguiente</button>
+  </nav>
+}

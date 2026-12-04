@@ -1,0 +1,9 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.error { color: #b00020; font-weight: bold; }
+.paginacion { display: flex; gap: 1rem; align-items: center; justify-content: center; }
+input { padding: .5rem; width: 100%; max-width: 320px; }
