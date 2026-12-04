@@ -1,0 +1,13 @@
+<section class="formulario">
+  <h2>Crear post (POST a JSONPlaceholder)</h2>
+  <input [(ngModel)]="title" name="title" placeholder="Título" />
+  <textarea [(ngModel)]="body" name="body" placeholder="Contenido"></textarea>
+  <button (click)="enviar()">Enviar</button>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  @if (respuesta()) {
+    <pre>{{ respuesta() | json }}</pre>
+  }
+</section>
